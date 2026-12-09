@@ -68,7 +68,7 @@ ok(html.indexOf("ljud/lines.js") < html.indexOf("ljud/rosten.js"), "lines.js fö
 ok(html.includes("kotten.js"), "kodsnutten finns");
 ok(html.includes('lang="sv"'), "lang=sv");
 const lankar = [...html.matchAll(/<a\s[^>]*href="([^"]+)"/g)].map(m => m[1]);
-ok(lankar.filter(h => !h.startsWith("#") && !h.startsWith("./")).length === 0, "inga länkar ut: " + lankar.join(","));
+ok(lankar.filter(h => !h.startsWith("#") && !h.startsWith("./") && !h.startsWith("https://www.skolappar.org/")).length === 0, "inga länkar ut utom katalogen: " + lankar.join(","));
 ok(fs.existsSync("./public/kort.png"), "kort.png finns");
 ["icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-48.png", "site.webmanifest"].forEach(f =>
   ok(fs.existsSync("./public/" + f), "saknar " + f));

@@ -2,7 +2,20 @@
 (function () {
   "use strict";
   var D = window.FM;
-  var S = { niva: 1, idx: 0, stjarnor: 0, fel: 0, svarad: false, ljud: true };
+  var S = { niva: 1, idx: 0, stjarnor: 0, nivaStart: 0, fel: 0, svarad: false, ljud: true };
+
+  /* Dubbeltryck: ett andra tryck inom 450 ms efter ett godkänt tryck, eller efter att skärmen
+     bytts, räknas inte. Ett fel kort som redan är markerat räknas inte igen. */
+  var sparrTill = 0;
+  function sparr(ms) { sparrTill = Date.now() + (ms || 450); }
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("button");
+    if (!b || b.id === "ljudknapp") return;
+    if (Date.now() < sparrTill || b.classList.contains("fel")) {
+      e.stopImmediatePropagation(); e.preventDefault(); return;
+    }
+    sparr();
+  }, true);
 
   var $ = function (id) { return document.getElementById(id); };
   var hudniva = $("hudniva"), hudupg = $("hudupg"), hudstjarnor = $("hudstjarnor");
@@ -55,7 +68,7 @@
     s += note(236, 108, 1.5, S1);
     s += note(292, 92, 1.1, S1);
     s += '<path d="M222 152 q28 18 58 6" stroke="' + A + '" stroke-width="4" fill="none" stroke-dasharray="7 7"/>';
-    s += txt(200, 250, "samma melodi, samma person", 19);
+    s += txt(200, 250, "hjälten kommer in", 19);
     return svg(s);
   }
 
@@ -70,7 +83,7 @@
     s += '<path d="M100 110 l18 -26" stroke="' + K + '" stroke-width="5" stroke-linecap="round"/>';
     s += '<path d="M292 150 q26 10 26 30" stroke="' + S1 + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
     s += '<path d="M306 132 q42 18 42 48" stroke="' + S1 + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
-    s += txt(200, 272, "radion spelar i filmen", 19);
+    s += txt(200, 272, "en radio i filmen", 19);
     return svg(s);
   }
 
@@ -79,7 +92,7 @@
     s += '<path d="M112 128 h40 l52 -40 v124 l-52 -40 h-40 Z" fill="' + A + '"/>';
     s += '<line x1="86" y1="86" x2="310" y2="216" stroke="' + RED + '" stroke-width="12" stroke-linecap="round"/>';
     s += '<circle cx="200" cy="148" r="104" fill="none" stroke="' + L + '" stroke-width="6" stroke-dasharray="10 12"/>';
-    s += txt(200, 268, "all musik tystnar", 20);
+    s += txt(200, 268, "strax innan …", 20);
     return svg(s);
   }
 
@@ -87,7 +100,7 @@
     var s = "";
     s += '<path d="M200 46 L222 104 L286 82 L246 130 L302 160 L236 158 L240 224 L200 176 L160 224 L164 158 L98 160 L154 130 L114 82 L178 104 Z" fill="' + S1 + '" stroke="#b98a1c" stroke-width="4"/>';
     s += txt(200, 148, "!", 56, K, 700);
-    s += txt(200, 268, "ett kort, högt ackord", 19);
+    s += txt(200, 268, "monstret dyker upp", 19);
     return svg(s);
   }
 
@@ -101,7 +114,7 @@
     }
     s += '<path d="M40 232 q60 -46 120 0 q60 -46 120 0 q30 -22 80 0 v60 h-320 Z" fill="' + L + '"/>';
     s += note(120, 210, 0.8, A) + note(196, 196, 0.8, A) + note(272, 210, 0.8, A);
-    s += txt(200, 286, "ljust och glatt", 19);
+    s += txt(200, 286, "en glad scen", 19);
     return svg(s);
   }
 
@@ -113,7 +126,7 @@
     }
     s += note(200, 250, 1.2, A);
     s += '<path d="M170 262 q30 12 60 0" stroke="' + A + '" stroke-width="4" fill="none" stroke-linecap="round"/>';
-    s += txt(200, 292, "långsamt och sorgset", 18);
+    s += txt(200, 292, "en sorglig scen", 18);
     return svg(s);
   }
 
@@ -127,18 +140,23 @@
       s += '<line x1="' + (60 - i * 4) + '" y1="' + (160 + i * 22) + '" x2="' + (104 - i * 12) + '" y2="' + (160 + i * 22) + '" stroke="' + A + '" stroke-width="6" stroke-linecap="round"/>';
     }
     s += note(320, 120, 0.9, S1);
-    s += txt(200, 272, "högt tempo", 20);
+    s += txt(200, 272, "en biljakt", 20);
     return svg(s);
   }
 
   function strangarSvg() {
+    /* en mörk källare: trappa ner, en ensam lampa och en dörr på glänt */
     var s = "";
-    s += '<path d="M150 88 q-34 0 -34 40 q0 24 14 24 q12 0 12 -18 q0 -14 -10 -18 l0 -20 h58 v96 q0 26 -26 26 q-20 0 -20 -16 q0 -12 14 -12" fill="none" stroke="#8b5a2b" stroke-width="10" stroke-linejoin="round"/>';
-    s += '<rect x="200" y="60" width="12" height="150" rx="5" fill="#8b5a2b"/>';
-    s += '<path d="M206 60 q26 0 26 26" stroke="#8b5a2b" stroke-width="8" fill="none"/>';
-    s += '<path d="M120 240 h170" stroke="' + K + '" stroke-width="6" stroke-linecap="round"/>';
-    s += '<circle cx="300" cy="130" r="26" fill="none" stroke="' + A + '" stroke-width="4"/>';
-    s += txt(200, 284, "låg stråkton", 19);
+    s += '<rect x="70" y="40" width="260" height="196" rx="6" fill="#2b3740"/>';
+    s += '<path d="M70 236 h260" stroke="#1b252c" stroke-width="6"/>';
+    for (var i = 0; i < 5; i++) s += '<rect x="' + (78 + i * 22) + '" y="' + (120 + i * 23) + '" width="' + (110 - i * 22) + '" height="23" fill="#4a5864"/>';
+    s += '<line x1="250" y1="40" x2="250" y2="92" stroke="#11181d" stroke-width="3"/>';
+    s += '<path d="M236 92 h28 l-6 14 h-16 z" fill="#11181d"/>';
+    s += '<path d="M244 106 l-46 128 h104 l-46 -128 z" fill="' + S1 + '" opacity=".22"/>';
+    s += '<circle cx="250" cy="110" r="6" fill="' + S1 + '"/>';
+    s += '<rect x="286" y="120" width="34" height="116" fill="#1b252c"/>';
+    s += '<path d="M286 120 l20 8 v100 l-20 8 z" fill="#3a4852"/>';
+    s += txt(200, 284, "en mörk källare", 19);
     return svg(s);
   }
 
@@ -149,7 +167,7 @@
     s += '<circle cx="168" cy="120" r="7" fill="' + K + '"/><circle cx="232" cy="120" r="7" fill="' + PAPER + '"/>';
     s += '<path d="M156 176 q44 30 88 0" stroke="' + K + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
     s += note(72, 84, 1.1, S1) + note(330, 84, 1.1, S1);
-    s += txt(200, 268, "glad musik, otäck scen", 19);
+    s += txt(200, 268, "en obehaglig scen", 19);
     return svg(s);
   }
 
@@ -161,7 +179,7 @@
     }
     s += '<line x1="76" y1="218" x2="330" y2="218" stroke="' + K + '" stroke-width="4" stroke-linecap="round"/>';
     s += '<path d="M96 70 q44 -24 88 0 q44 24 88 0" stroke="' + A + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
-    s += txt(200, 264, "fler lager när det hettar till", 19);
+    s += txt(200, 264, "fienden närmar sig", 19);
     return svg(s);
   }
 
@@ -170,7 +188,7 @@
     s += '<path d="M200 62 a78 78 0 1 1 -70 44" fill="none" stroke="' + A + '" stroke-width="14" stroke-linecap="round"/>';
     s += '<path d="M96 82 l34 30 l-44 12 Z" fill="' + A + '"/>';
     s += note(200, 178, 1.2, S1);
-    s += txt(200, 268, "om och om igen", 20);
+    s += txt(200, 268, "musiken i spelet", 20);
     return svg(s);
   }
 
@@ -184,7 +202,7 @@
     s += '<circle cx="200" cy="66" r="26" fill="' + S1 + '"/>';
     s += txt(200, 74, "★", 28, K, 700);
     s += '<path d="M320 96 q22 10 22 30" stroke="' + S1 + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
-    s += txt(200, 264, "ljudet säger vad som hänt", 19);
+    s += txt(200, 264, "en skatt hittas", 19);
     return svg(s);
   }
 
@@ -194,7 +212,7 @@
     s += '<rect x="140" y="72" width="36" height="42" rx="6" fill="' + K + '"/>';
     s += '<rect x="132" y="150" width="52" height="46" rx="6" fill="' + PAPER + '"/>';
     s += note(236, 120, 1.1, S1) + note(292, 96, 0.9, S1) + note(322, 140, 0.8, S1);
-    s += txt(200, 272, "kort melodi för ett märke", 19);
+    s += txt(200, 272, "reklam", 19);
     return svg(s);
   }
 
@@ -206,7 +224,7 @@
     s += '<line x1="140" y1="152" x2="214" y2="152" stroke="' + L + '" stroke-width="8" stroke-linecap="round"/>';
     s += '<circle cx="216" cy="200" r="30" fill="' + A + '"/>';
     s += txt(216, 212, "©", 36, PAPER, 700);
-    s += txt(200, 284, "tillstånd behövs", 19);
+    s += txt(200, 284, "en känd låt", 19);
     return svg(s);
   }
 
@@ -246,6 +264,7 @@
     hudstjarnor.textContent = S.stjarnor + " ★";
     fragrad.textContent = u.fraga;
     forklaring.hidden = true; forklaring.textContent = "";
+    $("nasta").hidden = true;
     svar.innerHTML = "";
     rita(u);
     blanda(u.alt.length).forEach(function (i) {
@@ -254,6 +273,8 @@
       b.addEventListener("click", function () { svara(i); });
       svar.appendChild(b);
     });
+    $("spela").scrollTop = 0;
+    sparr();
     setTimeout(function () { prata(u.fraga); }, 600);
   }
 
@@ -270,21 +291,34 @@
       if (S.fel === 0) S.stjarnor++;
       hudstjarnor.textContent = S.stjarnor + " ★";
       markera(i, "ratt");
-      forklaring.textContent = u.forklaring; forklaring.hidden = false;
+      forklaring.textContent = D.RATT + " " + u.forklaring; forklaring.hidden = false;
       prata(D.RATT + " " + u.forklaring);
-      S.timer = setTimeout(function () { S.timer = null; nasta(); }, 4200);
+      visaNasta();
     } else {
       S.fel++;
       markera(i, "fel");
-      if (S.fel === 1) prata(D.FEL1);
-      else { markera(u.r, "puls"); prata(D.FEL2); }
+      if (S.fel === 1) { forklaring.textContent = D.FEL1; prata(D.FEL1); }
+      else { markera(u.r, "puls"); forklaring.textContent = D.FEL2; prata(D.FEL2); skicka("hint"); }
+      forklaring.hidden = false;
+      sparr();
     }
+  }
+
+  /* Förklaringen står kvar tills barnet trycker på Nästa – rösten får läsa klart. */
+  function visaNasta() {
+    var b = $("nasta");
+    b.hidden = false;
+    b.textContent = (S.idx === items().length - 1) ? "Klar" : "Nästa";
+    sparr();
+    /* på en liten skärm: rulla spelvyn (inte sidan) så att Nästa syns */
+    var sp = $("spela"), rb = b.getBoundingClientRect(), rs = sp.getBoundingClientRect();
+    if (rb.bottom > rs.bottom) sp.scrollTop += rb.bottom - rs.bottom + 10;
   }
 
   function nasta() {
     if (!S.svarad) return;
     S.svarad = false;
-    if (S.timer) { clearTimeout(S.timer); S.timer = null; }
+    $("nasta").hidden = true;
     tyst();
     S.idx++;
     if (S.idx >= items().length) { nivaKlar(); return; }
@@ -293,24 +327,29 @@
 
   function nivaKlar() {
     $("spela").hidden = true;
-    $("niva-titel").textContent = S.niva < 3 ? "Nivån är klar!" : "Alla nivåer är klara!";
-    $("niva-stjarnor").textContent = "5 uppgifter gjorda · " + S.stjarnor + " stjärnor";
+    /* efter sista nivån direkt till slutskärmen */
+    if (S.niva >= 3) { slut(); return; }
+    var antal = items().length, nivans = S.stjarnor - S.nivaStart;
+    $("niva-titel").textContent = "Nivån är klar!";
+    $("niva-stjarnor").textContent = antal + " uppgifter gjorda · " + nivans + " av " + antal + " stjärnor";
     $("nivaklar").hidden = false;
+    sparr();
     prata(D.NIVA_KLAR);
     var knapp = $("niva-vidare");
-    knapp.textContent = S.niva < 3 ? "Nästa nivå" : "Se resultat";
+    knapp.textContent = "Nästa nivå";
     knapp.onclick = function () {
       $("nivaklar").hidden = true;
-      if (S.niva < 3) {
-        S.niva++; S.idx = 0; $("spela").hidden = false; visa();
-        skicka("level", S.niva);
-        prata(D.NIVAER[S.niva - 1].intro);
-      } else slut();
+      S.niva++; S.idx = 0; S.nivaStart = S.stjarnor;
+      $("spela").hidden = false; visa();
+      skicka("level", S.niva);
+      prata(D.NIVAER[S.niva - 1].intro);
     };
   }
 
   function slut() {
+    $("spela").hidden = true;
     $("slutskarm").hidden = false;
+    sparr();
     $("slut-stjarnor").textContent = "★ " + S.stjarnor + " av 15";
     prata(D.ALLA_KLARA + " " + D.SLUT_RAD);
     skicka("round_done", Math.round(S.stjarnor / 15 * 100));
@@ -318,7 +357,7 @@
 
   function starta() {
     var ljud = S.ljud;
-    S = { niva: 1, idx: 0, stjarnor: 0, fel: 0, svarad: false, ljud: ljud };
+    S = { niva: 1, idx: 0, stjarnor: 0, nivaStart: 0, fel: 0, svarad: false, ljud: ljud };
     $("startskarm").hidden = true; $("nivaklar").hidden = true; $("slutskarm").hidden = true;
     $("spela").hidden = false;
     skicka("round_start");
@@ -328,6 +367,7 @@
   }
 
   document.querySelector("#startskarm .play").addEventListener("click", starta);
+  $("nasta").addEventListener("click", nasta);
   $("spela-igen").addEventListener("click", function () { $("slutskarm").hidden = true; starta(); });
 
   ljudknapp.addEventListener("click", function () {

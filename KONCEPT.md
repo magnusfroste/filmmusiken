@@ -31,8 +31,9 @@ Rösten (omni) läser frågan och förklaringen; ljudknappen stänger av allt lj
 2. Allt ryms: `scrollHeight - innerHeight == 0` och `scrollWidth - innerWidth == 0` vid
    1024×768, 768×1024, 390×844 och 1440×900.
 3. Svensk text i elevens nivå, å/ä/ö, ”du” – inga engelska etiketter i spelet.
-4. Återkoppling + nytt försök: fel svar kostar ingen stjärna men leder till nytt försök; rätt svar
-   ger förklaring och går vidare automatiskt.
+4. Återkoppling + nytt försök: ett fel svar ger en ledtråd och ett nytt försök, men stjärnan kommer
+   bara när första svaret är rätt; rätt svar ger en förklaring som står kvar (och läses klart) tills
+   eleven trycker på Nästa.
 5. Ingen inloggning, ingen reklam, inga länkar ut, inga cookies eller analyser utöver kodsnutten.
 6. Korrekt fakta: varje förklaring bygger på vedertagen filmmusik-/spelmusikterminologi; källan
    anges på startskärmen (Skolverkets kursplan + NE:s filmmusikartikel).
